@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaTech Support Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0d0d0f;
+      --paper: #f5f3ee;
+      --accent: #e84a2f;
+      --accent2: #1a4fff;
+      --mid: #6b6b72;
+      --card: #ffffff;
+      --border: #e2e0d8;
+      --success: #1a7a4a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 20px; letter-spacing: -0.5px;
+      color: var(--ink); text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); display: inline-block;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 14px; font-weight: 400; color: var(--mid);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink); color: var(--paper);
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+      border: none; border-radius: 6px; padding: 10px 20px;
+      cursor: pointer; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 96px 48px 80px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 24px; height: 1px; background: var(--accent);
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(40px, 5vw, 60px);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -2px; margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal; color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 17px; font-weight: 300; line-height: 1.7;
+      color: var(--mid); margin-bottom: 36px; max-width: 440px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: white;
+      font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+      border: none; border-radius: 8px; padding: 14px 28px;
+      cursor: pointer; transition: all .2s; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent; color: var(--ink);
+      font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+      border: 1.5px solid var(--border); border-radius: 8px; padding: 14px 28px;
+      cursor: pointer; transition: all .2s; text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--ink); }
+
+    /* hero stats */
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px;
+      padding-top: 32px; border-top: 1px solid var(--border);
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Syne', sans-serif; font-size: 28px;
+      font-weight: 700; color: var(--ink);
+    }
+    .stat-label { font-size: 12px; color: var(--mid); margin-top: 2px; }
+
+    /* hero visual */
+    .hero-visual {
+      background: var(--ink);
+      border-radius: 16px; padding: 32px;
+      position: relative; overflow: hidden;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: var(--accent); opacity: .15;
+    }
+    .ticket-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px; padding: 20px; margin-bottom: 12px;
+    }
+    .ticket-header {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 10px;
+    }
+    .ticket-id { font-size: 11px; color: rgba(255,255,255,.4); font-family: 'DM Sans', monospace; }
+    .ticket-badge {
+      font-size: 10px; font-weight: 500; padding: 3px 8px;
+      border-radius: 20px; letter-spacing: .5px; text-transform: uppercase;
+    }
+    .badge-open { background: rgba(232,74,47,.2); color: #ff8a73; }
+    .badge-progress { background: rgba(26,79,255,.2); color: #7a9dff; }
+    .badge-resolved { background: rgba(26,122,74,.2); color: #5bc98a; }
+    .ticket-title { font-size: 14px; color: rgba(255,255,255,.85); font-weight: 400; }
+    .ticket-meta { font-size: 11px; color: rgba(255,255,255,.3); margin-top: 6px; }
+
+    .live-chat-indicator {
+      background: rgba(26,122,74,.15);
+      border: 1px solid rgba(26,122,74,.3);
+      border-radius: 10px; padding: 16px 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .pulse-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #5bc98a;
+      box-shadow: 0 0 0 0 rgba(91,201,138,.4);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(91,201,138,.4); }
+      70% { box-shadow: 0 0 0 8px rgba(91,201,138,0); }
+      100% { box-shadow: 0 0 0 0 rgba(91,201,138,0); }
+    }
+    .live-text { font-size: 13px; color: rgba(255,255,255,.7); }
+    .live-text strong { color: #5bc98a; }
+
+    /* ── CONTACT SECTION ── */
+    .contact-section {
+      max-width: 1200px; margin: 0 auto;
+      padding: 80px 48px;
+    }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--mid);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif; font-size: 36px;
+      font-weight: 700; letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-size: 16px; color: var(--mid); font-weight: 300;
+      margin-bottom: 48px;
+    }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* channel cards */
+    .channel-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 28px;
+      cursor: pointer; transition: all .25s;
+      display: flex; flex-direction: column; gap: 16px;
+      position: relative; overflow: hidden;
+    }
+    .channel-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    }
+    .channel-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232,74,47,.1);
+    }
+    .channel-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .icon-chat { background: rgba(232,74,47,.1); }
+    .icon-email { background: rgba(26,79,255,.1); }
+    .icon-phone { background: rgba(26,122,74,.1); }
+    .icon-kb { background: rgba(107,107,114,.1); }
+    .channel-title {
+      font-family: 'Syne', sans-serif; font-size: 17px;
+      font-weight: 600; margin-bottom: 4px;
+    }
+    .channel-desc { font-size: 13px; color: var(--mid); line-height: 1.6; }
+    .channel-badge {
+      position: absolute; top: 16px; right: 16px;
+      font-size: 10px; font-weight: 500; padding: 3px 8px;
+      border-radius: 20px; text-transform: uppercase; letter-spacing: .5px;
+    }
+    .badge-live { background: rgba(26,122,74,.1); color: var(--success); }
+    .badge-fast { background: rgba(26,79,255,.1); color: var(--accent2); }
+
+    /* ── CONTACT FORM ── */
+    .form-section {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 48px 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+    }
+    .form-info {}
+    .form-info h2 {
+      font-family: 'Syne', sans-serif; font-size: 30px;
+      font-weight: 700; letter-spacing: -1px; margin-bottom: 16px;
+    }
+    .form-info p { font-size: 15px; color: var(--mid); line-height: 1.7; margin-bottom: 32px; }
+    .info-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .info-item:last-child { border-bottom: none; }
+    .info-icon { font-size: 18px; margin-top: 2px; }
+    .info-content {}
+    .info-title { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+    .info-desc { font-size: 13px; color: var(--mid); }
+
+    /* form */
+    .support-form {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 36px;
+    }
+    .form-title {
+      font-family: 'Syne', sans-serif; font-size: 20px;
+      font-weight: 700; margin-bottom: 6px;
+    }
+    .form-subtitle { font-size: 13px; color: var(--mid); margin-bottom: 28px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-size: 12px; font-weight: 500;
+      color: var(--mid); text-transform: uppercase; letter-spacing: .8px;
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      font-family: 'DM Sans', sans-serif; font-size: 14px;
+      background: var(--paper); color: var(--ink);
+      border: 1.5px solid var(--border); border-radius: 8px;
+      padding: 12px 14px; outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: white;
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select { appearance: none; cursor: pointer; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--ink); color: white;
+      font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500;
+      border: none; border-radius: 8px; padding: 16px;
+      cursor: pointer; transition: all .2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .form-submit:hover { background: var(--accent); }
+    .form-submit:active { transform: scale(.99); }
+
+    .form-note {
+      font-size: 11px; color: var(--mid); text-align: center;
+      margin-top: 14px; line-height: 1.6;
+    }
+
+    /* success state */
+    .form-success {
+      display: none; text-align: center; padding: 40px 0;
+    }
+    .form-success.show { display: block; }
+    .success-icon { font-size: 48px; margin-bottom: 16px; }
+    .success-title {
+      font-family: 'Syne', sans-serif; font-size: 22px;
+      font-weight: 700; margin-bottom: 8px;
+    }
+    .success-sub { font-size: 14px; color: var(--mid); }
+
+    /* ── FAQ ── */
+    .faq-section {
+      background: var(--ink); color: white;
+      padding: 80px 48px;
+    }
+    .faq-inner { max-width: 1200px; margin: 0 auto; }
+    .faq-inner .section-label { color: rgba(255,255,255,.4); }
+    .faq-inner .section-title { color: white; }
+    .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .faq-item {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 20px;
+    }
+    .faq-q {
+      font-size: 15px; font-weight: 500; margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .faq-a { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); border-top: 1px solid rgba(255,255,255,.08);
+      padding: 32px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px;
+      color: white; display: flex; align-items: center; gap: 8px;
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,.3); }
+
+    /* ── CHAT WIDGET placeholder ── */
+    #salesforce-chat-container { }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 48px 20px; gap: 40px; }
+      .hero-visual { display: none; }
+      .contact-section { padding: 48px 20px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-section { grid-template-columns: 1fr; padding: 0 20px 48px; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .faq-section { padding: 48px 20px; }
+      .faq-grid { grid-template-columns: 1fr; }
+      footer { padding: 24px 20px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    /* entrance animation */
+    .fade-up {
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp .6s forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .2s; }
+    .delay-3 { animation-delay: .3s; }
+    .delay-4 { animation-delay: .4s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <span class="nav-logo-dot"></span>
+      NovaTech
+    </a>
+    <ul class="nav-links">
+      <li><a href="#support">Support</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#">My Tickets</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openChat()">Live Chat</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow fade-up">Customer Support Portal</div>
+      <h1 class="fade-up delay-1">
+        Fast help,<br/><em>every time</em><br/>you need it.
+      </h1>
+      <p class="hero-sub fade-up delay-2">
+        Get real-time support from NovaTech experts. Chat with an agent, submit a ticket, or browse our knowledge base — all in one place.
+      </p>
+      <div class="hero-actions fade-up delay-3">
+        <button class="btn-primary" onclick="openChat()">
+          💬 Start Live Chat
+        </button>
+        <a href="#contact" class="btn-secondary">Submit a Ticket</a>
+      </div>
+      <div class="hero-stats fade-up delay-4">
+        <div class="stat-item">
+          <div class="stat-num">~3 min</div>
+          <div class="stat-label">Avg. response time</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Resolution rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Support available</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual fade-up delay-2">
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <span class="ticket-id">#NT-20481</span>
+          <span class="ticket-badge badge-progress">In Progress</span>
+        </div>
+        <div class="ticket-title">API integration not returning expected data format</div>
+        <div class="ticket-meta">Product: NovaTech API · Assigned: Sarah K. · 12 min ago</div>
+      </div>
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <span class="ticket-id">#NT-20479</span>
+          <span class="ticket-badge badge-resolved">Resolved</span>
+        </div>
+        <div class="ticket-title">Dashboard widgets not loading on mobile devices</div>
+        <div class="ticket-meta">Product: NovaTech Dashboard · Resolved 2h ago</div>
+      </div>
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <span class="ticket-id">#NT-20477</span>
+          <span class="ticket-badge badge-open">Open</span>
+        </div>
+        <div class="ticket-title">Billing cycle reset inquiry for enterprise plan</div>
+        <div class="ticket-meta">Product: Billing · Waiting for agent · 45 min ago</div>
+      </div>
+      <div class="live-chat-indicator">
+        <div class="pulse-dot"></div>
+        <div class="live-text"><strong>4 agents online</strong> — average wait &lt; 2 minutes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CHANNELS -->
+  <section class="contact-section" id="support">
+    <div class="section-label">Get in touch</div>
+    <h2 class="section-title">How can we help you?</h2>
+    <p class="section-sub">Choose the channel that works best for you.</p>
+    <div class="contact-grid">
+      <div class="channel-card active" onclick="openChat()">
+        <span class="channel-badge badge-live">● Live</span>
+        <div class="channel-icon icon-chat">💬</div>
+        <div>
+          <div class="channel-title">Live Chat</div>
+          <div class="channel-desc">Connect instantly with a support agent. Real-time help for urgent issues with full context tracking.</div>
+        </div>
+      </div>
+      <div class="channel-card" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <span class="channel-badge badge-fast">Fast</span>
+        <div class="channel-icon icon-email">📧</div>
+        <div>
+          <div class="channel-title">Submit a Ticket</div>
+          <div class="channel-desc">Describe your issue in detail. Our team will respond within 4 business hours with a solution.</div>
+        </div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon icon-phone">📞</div>
+        <div>
+          <div class="channel-title">Phone Support</div>
+          <div class="channel-desc">For enterprise customers. Call us directly at +1 (800) NOVATECH during business hours.</div>
+        </div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon icon-kb">📚</div>
+        <div>
+          <div class="channel-title">Knowledge Base</div>
+          <div class="channel-desc">Browse 500+ articles, how-to guides, and troubleshooting docs. Find answers instantly.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMIT A TICKET FORM -->
+  <section class="form-section" id="contact">
+    <div class="form-info">
+      <div class="section-label">Ticket submission</div>
+      <h2>Tell us what's going on</h2>
+      <p>Fill in the form and a NovaTech specialist will be assigned to your case immediately. Average first response: under 4 hours.</p>
+      <div class="info-item">
+        <div class="info-icon">⚡</div>
+        <div class="info-content">
+          <div class="info-title">Priority routing</div>
+          <div class="info-desc">P1 issues are automatically routed to senior agents within 60 seconds.</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🔄</div>
+        <div class="info-content">
+          <div class="info-title">Full case tracking</div>
+          <div class="info-desc">Every submission creates a tracked case with full lifecycle history.</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📋</div>
+        <div class="info-content">
+          <div class="info-title">Chat transcript included</div>
+          <div class="info-desc">If you used live chat, the transcript is auto-attached to your case.</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🌐</div>
+        <div class="info-content">
+          <div class="info-title">Multilingual support</div>
+          <div class="info-desc">Support available in English, Spanish, and French.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="support-form">
+      <div id="form-content">
+        <div class="form-title">New Support Request</div>
+        <div class="form-subtitle">All fields marked are required to route your case correctly.</div>
+
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" placeholder="Smith" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" placeholder="john@company.com" required />
+          </div>
+
+          <div class="form-group">
+            <label>Product *</label>
+            <select required>
+              <option value="" disabled selected>Select a product…</option>
+              <option>NovaTech API</option>
+              <option>NovaTech Dashboard</option>
+              <option>NovaTech Analytics</option>
+              <option>NovaTech Billing</option>
+              <option>NovaTech Integrations</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Priority</label>
+              <select>
+                <option>P3 — Low</option>
+                <option>P2 — Medium</option>
+                <option selected>P1 — High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Language</label>
+              <select>
+                <option>English</option>
+                <option>Spanish</option>
+                <option>French</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Issue Summary *</label>
+            <textarea placeholder="Describe your issue clearly. Include any error messages, steps to reproduce, and expected vs actual behaviour." required></textarea>
+          </div>
+
+          <button type="submit" class="form-submit">
+            Submit Support Request →
+          </button>
+          <p class="form-note">By submitting, a case will be created in our system and you'll receive a confirmation email within 5 minutes.</p>
+        </form>
+      </div>
+
+      <div class="form-success" id="form-success">
+        <div class="success-icon">✅</div>
+        <div class="success-title">Ticket submitted!</div>
+        <div class="success-sub">
+          Your case has been created and assigned to a specialist.<br/>
+          Check your email for your case number and next steps.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="faq-inner">
+      <div class="section-label">Quick answers</div>
+      <h2 class="section-title">Frequently asked questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-q">How long does it take to get a response?</div>
+          <div class="faq-a">Live chat connects you in under 2 minutes. Ticket responses arrive within 4 business hours. P1 issues are escalated immediately.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I track my support ticket?</div>
+          <div class="faq-a">Yes. Every submission generates a case number. You'll receive email updates at every stage of resolution.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What counts as a P1 issue?</div>
+          <div class="faq-a">P1 is for production outages, data loss, or security incidents affecting your business operations. These are routed to senior agents instantly.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is phone support available?</div>
+          <div class="faq-a">Phone support is available for Enterprise plan customers. Call +1 (800) NOVATECH Mon–Fri, 9am–6pm EST.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I get support in Spanish or French?</div>
+          <div class="faq-a">Absolutely. Select your preferred language when starting a chat or submitting a ticket and we'll assign a matching agent.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Will I get a transcript of my chat?</div>
+          <div class="faq-a">Yes. A full PDF transcript is auto-generated at the end of every chat session and attached to your case for your records.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <span class="nav-logo-dot"></span>
+      NovaTech
+    </div>
+    <div class="footer-copy">© 2025 NovaTech Inc. · Support Portal · All rights reserved.</div>
+  </footer>
+
+  <!-- ============================================================
+       SALESFORCE MIAW CHAT WIDGET
+       Replace the code below with your actual Salesforce
+       Embedded Service snippet after deployment.
+       ============================================================ -->
+  <div id="salesforce-chat-container"></div>
+
+  <script>
+    // ── Form submission handler ──
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('form-success').classList.add('show');
+    }
+
+    // ── Chat launcher ──
+    // This function will call the Salesforce MIAW API
+    // Replace the alert with your actual embedded_svc.bootstrapEmbeddedService() call
+    function openChat() {
+      if (typeof embedded_svc !== 'undefined') {
+        // Salesforce MIAW snippet auto-adds a chat button.
+        // This triggers it programmatically.
+        embedded_svc.bootstrapEmbeddedService();
+      } else {
+        // Fallback for demo — remove once Salesforce snippet is added
+        alert('Chat widget loading…\n\nReplace the placeholder in index.html with your Salesforce Embedded Service snippet to activate live chat.');
+      }
+    }
+
+    // ── Scroll entrance animations ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.channel-card, .faq-item, .info-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity .5s ease, transform .5s ease';
+      observer.observe(el);
+    });
+  </script>
+
+  <!--
+    ════════════════════════════════════════════════════════════════
+    PASTE YOUR SALESFORCE EMBEDDED SERVICE SNIPPET HERE
+    It looks like this:
+
+    <script type='text/javascript' src='https://YOUR_ORG.my.salesforce.com/embeddedservice/...'></script>
+    <script type='text/javascript'>
+      var initESW = function(gslbBaseURL) {
+        embedded_svc.settings.displayHelpButton = true;
+        embedded_svc.settings.language = '';
+        embedded_svc.init(
+          'https://YOUR_ORG.my.salesforce.com',
+          'https://YOUR_ORG.my.salesforce-sites.com',
+          gslbBaseURL,
+          'YOUR_ORG_ID',
+          'NovaTech_Web_Deployment',
+          { baseLiveAgentContentURL: '...', deploymentId: '...', ... }
+        );
+      };
+      if (!window.sforce || !window.sforce.one) { initESW(null); }
+    </script>
+    ════════════════════════════════════════════════════════════════
+  -->
+
+</body>
+</html>
